@@ -1,7 +1,7 @@
 import math
 
 print("=== Инженерный калькулятор ===")
-print("Операции: +, -, *, /, sqrt (корень), sin, cos, log")
+print("Операции: +, -, *, /, ")
 print("Для выхода введите 'q'")
 
 while True:
