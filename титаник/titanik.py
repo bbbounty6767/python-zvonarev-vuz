@@ -1,7 +1,6 @@
 import pandas as pd
 import numpy as np
 
-# 1. Загружаем полноценный тренировочный датасет с реальной исторической статистикой
 df = pd.read_csv('титаник/train.csv')
 
 # Первичный осмотр
@@ -12,7 +11,7 @@ print(df.head(n))
 print(f"\nРазмер исходной таблицы: {df.shape}")
 
 
-# --- Часть III. Обработка пропущенных значений ---
+#  Обработка пропущенных значений 
 # Заполняем пропуски в возрасте (Age) медианным значением
 median_age = df['Age'].median()
 df['Age'] = df['Age'].fillna(median_age)
@@ -31,7 +30,7 @@ if 'Cabin' in df.columns:
 print(f"Размер таблицы после очистки: {df.shape}")
 
 
-# --- Часть IV. Анализ данных с помощью NumPy ---
+#  Анализ данных с помощью NumPy 
 survived_arr = df['Survived'].to_numpy()
 sex_arr = df['Sex'].to_numpy()
 age_arr = df['Age'].to_numpy()
@@ -50,7 +49,7 @@ print(f"Средний возраст мужчин: {age_arr[men_mask].mean():.2
 print(f"Средний возраст женщин: {age_arr[women_mask].mean():.2f} лет")
 
 
-# --- Часть V. Фильтрация данных ---
+#  Часть V. Фильтрация данных 
 task1 = df[(df['Sex'] == 'male') & (df['Age'] > 30) & (df['Pclass'] == 1)]
 print(f"\n--- Задание 1: Мужчины > 30 лет в 1 классе (всего: {len(task1)}) ---")
 
@@ -58,7 +57,7 @@ task2 = df[((df['Age'] < 18) | (df['Sex'] == 'female')) & (df['Survived'] == 1)]
 print(f"--- Задание 2: Пассажиры < 18 лет ИЛИ выжившие женщины (количество: {len(task2)}) ---")
 
 
-# --- Часть VI. Группировка и агрегирование (исправленная статистика) ---
+#  Группировка и агрегирование (исправленная статистика) 
 print("\n--- Группировка по классу и полу ---")
 grouped_class_sex = df.groupby(['Pclass', 'Sex']).agg(
     passenger_count=('Pclass', 'count'),
@@ -76,7 +75,7 @@ grouped_embarked = df.groupby('Embarked').agg(
 print(grouped_embarked)
 
 
-# --- Часть VII. Сохранение результатов внутрь папки 'титаник' ---
+#  Сохранение результатов внутрь папки 'титаник' 
 df.to_csv('титаник/titanic_processed.csv', index=False)
 grouped_class_sex.to_csv('титаник/titanic_statistics.csv', index=False)
 print("\n[INFO] Файлы успешно сохранены в папку 'титаник'!")
